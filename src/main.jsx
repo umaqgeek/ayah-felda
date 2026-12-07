@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { createRoot } from 'react-dom/client';
 import { asset, pdfPath, chapters, pages, staff, fpmStaff, yields, businesses, expenses } from './data';
 import './styles.css';
+import EstateMap from './EstateMap';
 
 function Icon({name, size=20, ...props}) {
  const paths = {
@@ -85,6 +86,8 @@ function App(){
    <div className="settler-panel"><div><p className="eyebrow">WARGA PENEROKA</p><h3>489 kisah, satu komuniti</h3><p>149 peneroka hidup · 340 telah meninggal dunia.</p><div className="stage-row">{[180,134,76,99].map((n,i)=><div key={i}><span>Peringkat 00{i+1}</span><strong>{n}<small> orang</small></strong></div>)}</div></div><div className="settler-breakdown">{[['Bersama FTPSB',147,30],['Ambil alih',279,57],['Tanam semula sendiri',63,13]].map(([s,n,p])=><div key={s}><div><span>{s}</span><b>{n} orang <small>({p}%)</small></b></div><div className="meter"><i style={{width:`${p}%`}}/></div></div>)}<Source page={6} onOpen={openPage}/></div></div>
    <details className="staff-details"><summary><div><p className="eyebrow">PENGURUSAN & PENTADBIRAN</p><h3>Kenali pasukan kami</h3></div><span>10 petugas <Icon name="chevron" size={18}/></span></summary><div className="details-body"><h4>Petugas FELDA Sungai Retang</h4><DataTable caption="Maklumat petugas FELDA" headers={['Nama petugas','Jawatan','No. petugas','Mula berkhidmat']} rows={staff}/><h4>Petugas FPMSB Sungai Retang</h4><DataTable caption="Maklumat petugas FPMSB" headers={['Nama petugas','Jawatan','No. petugas','Mula berkhidmat']} rows={fpmStaff}/><Source page={3} onOpen={openPage}/><Source page={4} onOpen={openPage}/></div></details>
   </section>
+
+  <EstateMap onOpen={openPage}/>
 
   <section id="ladang" className="section pale"><div className="container"><SectionHeading eyebrow="OPERASI LADANG" title="Mengusahakan bumi. Menuai hasil.">Pencapaian hasil mengikut peringkat bagi tahun 2024, 2025 dan sehingga September 2026.</SectionHeading><YieldChart onOpen={openPage}/><div className="farm-notes"><div><Icon name="land" size={28}/><h3>Maklumat kawasan ladang</h3><dl className="compact-facts"><div><dt>Lot FELDA</dt><dd>105.29 ha</dd></div><div><dt>FPMSB</dt><dd>596.63 ha</dd></div><div><dt>Urus sendiri</dt><dd>1,359.86 ha</dd></div><div><dt>Jumlah (halaman 7)</dt><dd>2,057.82 ha</dd></div></dl><p className="data-note">Jumlah pada halaman 7 berbeza daripada 2,031.17 ha pada halaman profil rancangan. Kedua-dua angka dikekalkan mengikut sumber.</p><Source page={7} onOpen={openPage}/></div><div><Icon name="leaf" size={28}/><h3>Kebersihan ladang</h3><p>Gred laporan agronomi meningkat daripada <b>C+ (2024)</b> kepada <b>B+ (2025)</b>.</p><div className="grade-row"><span>2024 <b>C+</b></span><span>2025 <b>B+</b></span></div><Source page={12} onOpen={openPage}/></div><div><Icon name="sun" size={28}/><h3>Mekanisasi</h3><p>Penggunaan jentera E-lasak untuk kerja mengangkut buah tandan segar (BTS).</p><button className="image-preview" onClick={()=>openPage(13)}><img loading="lazy" src={asset('document/page-13.jpg')} alt="Jentera E-lasak dalam operasi ladang"/></button><Source page={13} onOpen={openPage}/></div></div></div></section>
 

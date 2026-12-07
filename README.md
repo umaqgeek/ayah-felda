@@ -59,6 +59,7 @@ Open `http://localhost:3000`. For a prebuilt Heroku artifact, include `dist/`, `
 ## Website features
 
 - Settlement profile, pioneer population breakdown, full FELDA and FPMSB staff tables.
+- Original estate plan with colored peringkat highlights, hover/tap and keyboard selection, settler counts, zoom and source-page access. Highlight outlines are approximate; the original plan retains lot boundaries.
 - Interactive yield charts covering all three categories and all three years, with accessible data tables.
 - Facilities, housing, landscaping, sanitation, solar energy and agriculture.
 - Education, successful generations, tourism, community programmes and gotong-royong schedules.

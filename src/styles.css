@@ -10,3 +10,34 @@
 .main-nav,.main-nav .button,.section-nav a,.button,.hero-download,.source-link,.profile-facts dl>div,.settler-breakdown>div>div:first-child,.compact-facts>div,table,.facility-links button,.photo figcaption,.education-highlight>p:not(.eyebrow),.exam-grades,.tourism-grid p,.activity-card p,.activity-card span,.business-row>span,.spiritual-programmes button,.waqaf-panel span,.waqaf-panel p,.search-field input,.archive-select select,.archive-toolbar>.button,.document-card h3,.select-label,.segmented button,.chart-legend,.chart-column>b,.viewer-tools>label,.viewer-tools select,.viewer-tools .button,.viewer-footer .button,.viewer-footer>span{font-size:.875rem}
 .hero-description{font-size:1rem}.activity-card h4{font-size:1rem}.stat span{font-size:.875rem}.chart-column small{font-size:.8125rem}.data-note{font-size:.8125rem}.hero .eyebrow,.eyebrow{font-size:.75rem}.document-card small{font-size:.75rem}.viewer-header .eyebrow{font-size:.75rem}.extracted-text p{font-size:1rem}.extracted-text small{font-size:.8125rem}
 @media(max-width:480px){.stat span{font-size:.8125rem}.stat{align-items:flex-start}.stat svg{margin-top:6px}.chart-column small{font-size:.7rem}.hero-description{font-size:1rem}.hero-actions{gap:10px 18px}.hero-actions .button{font-size:.875rem}.hero-download{font-size:.875rem}.hero-content{padding-bottom:82px}.hero,.hero-content{min-height:640px}.bar>span{font-size:.65rem}.viewer-tools>label,.viewer-tools select{font-size:.8125rem}.viewer-tools select{padding-left:8px}.tourism-grid button{grid-template-columns:110px 1fr}.activity-card>div{padding:14px 12px}.activity-card span{font-size:.8125rem}.archive-toolbar>.button{font-size:.8125rem;padding-inline:10px}.archive-select select{font-size:.8125rem}.section-nav a{font-size:.875rem}.profile-facts dl>div{gap:12px}}
+
+/* The original estate plan with interactive peringkat highlights. */
+.estate-section{padding-bottom:90px;scroll-margin-top:90px}
+.estate-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);border:1px solid var(--line);background:#fff}
+.estate-canvas{min-width:0;border-right:1px solid var(--line);background:#f7f8f4}
+.estate-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:#fff}
+.estate-toolbar>span{font-size:.6875rem;letter-spacing:1.1px;font-weight:700;color:var(--muted)}
+.estate-toolbar>div{display:flex;align-items:center;gap:8px}
+.estate-toolbar button{min-width:34px;min-height:34px;border:1px solid var(--line);background:#fff;color:inherit;font-size:1.2rem;cursor:pointer}
+.estate-toolbar button:disabled{opacity:.35;cursor:default}.estate-toolbar output{font-size:.8125rem;min-width:42px;text-align:center}
+.estate-toolbar .estate-reset{font-size:.75rem;padding:0 9px;margin-left:4px}
+.estate-scroll{height:670px;overflow:auto;overscroll-behavior:contain;padding:18px;background:radial-gradient(ellipse at center,#fff,#edf0e8)}
+.estate-sheet{width:min(100%,450px);margin:auto}
+.estate-svg{display:block;min-width:100%;height:auto;margin:auto}
+.estate-region{fill:transparent;stroke:transparent;stroke-width:2.5;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .16s,stroke .16s}
+.estate-region.is-active,.estate-region:focus-visible{fill:var(--region-color);fill-opacity:.38;stroke:#254e3c;stroke-dasharray:5 3;outline:none}
+.estate-caption{padding:14px 20px;margin:0;font-size:.75rem;color:var(--muted);line-height:1.7;border-top:1px solid var(--line)}
+.estate-sidebar{padding:38px;align-self:start}.estate-sidebar h3{font-family:Georgia,serif;font-size:1.9rem;font-weight:400;margin:0 0 24px;line-height:1.2}
+.estate-legend{display:grid;gap:8px}.estate-legend button{display:flex;align-items:center;text-align:left;gap:14px;padding:15px 12px;background:#fff;border:1px solid var(--line);color:inherit;cursor:pointer;transition:background .16s,border-color .16s}
+.estate-legend button.is-active{background:#f0f3eb;border-color:#607b56}.estate-legend i,.estate-other i{display:inline-block;width:17px;height:17px;flex-shrink:0;border-radius:2px}
+.estate-legend button>span{font-size:.9375rem;font-weight:600}.estate-legend button>span:last-child{margin-left:auto;text-align:right}
+.estate-legend small{display:block;font-size:.75rem;font-weight:400;color:var(--muted);margin-top:5px}
+.estate-info{margin-top:25px;padding:22px;background:#f3f5ee;border-left:3px solid #84936b}.estate-info .eyebrow{font-size:.6875rem;margin-bottom:10px}
+.estate-info strong{font-family:Georgia,serif;font-size:2.8rem;font-weight:400}.estate-info strong span{font-family:Arial,sans-serif;font-size:.875rem}
+.estate-info>p:last-child{font-size:.875rem;line-height:1.8;margin:12px 0 0;color:var(--muted)}
+.estate-other{display:flex;flex-wrap:wrap;gap:14px 20px;margin-top:25px}.estate-other span{display:flex;align-items:center;gap:8px;font-size:.75rem;color:var(--muted)}
+.estate-note{font-size:.75rem;color:var(--muted);line-height:1.7;margin:18px 0}.estate-sidebar>.button{width:100%;justify-content:center;gap:15px}
+@media(min-width:1100px){.estate-scroll{height:760px}}
+@media(max-width:800px){.estate-section{padding-bottom:60px}.estate-layout{grid-template-columns:1fr}.estate-canvas{border-right:0;border-bottom:1px solid var(--line)}.estate-scroll{height:560px}.estate-sheet{width:min(100%,330px)}.estate-sidebar{padding:28px;width:100%}.estate-legend{grid-template-columns:1fr 1fr}.estate-sidebar h3{font-size:1.7rem}}
+@media(max-width:480px){.estate-section{padding-bottom:50px}.estate-toolbar{padding:12px;gap:10px}.estate-toolbar>span{font-size:.625rem}.estate-scroll{height:490px;padding:8px}.estate-sheet{width:min(100%,300px)}.estate-caption{padding:12px;font-size:.6875rem}.estate-sidebar{padding:22px 18px}.estate-legend{grid-template-columns:1fr}.estate-info{margin-top:20px}.estate-sidebar h3{font-size:1.6rem}}
+@media print{.estate-section{padding-bottom:30px}.estate-scroll{height:auto;overflow:visible}.estate-toolbar{display:none}.estate-layout{grid-template-columns:1fr 1fr}.estate-sidebar{padding:20px}.estate-region{display:none}}

@@ -14,6 +14,24 @@ try {
  assert.equal(await page.locator('h1').count(),1);
  await page.screenshot({path:'.playwright/desktop.png',fullPage:false});
  await page.locator('#profil').screenshot({path:'.playwright/profile.png'});
+ // The source plan sits between the profile and farm operations sections.
+ assert.equal(await page.locator('#profil + #peta + #ladang').count(),1);
+ const map=page.locator('#peta');
+ const region=map.getByRole('button',{name:'Peringkat 03, 76 peneroka',exact:true});
+ await region.focus();
+ assert.match(await map.locator('.estate-info').textContent(),/PERINGKAT 03.*76/);
+ await page.keyboard.press('Enter');
+ assert.equal(await region.getAttribute('aria-pressed'),'true');
+ await map.locator('.estate-legend button').first().hover();
+ assert.match(await map.locator('.estate-info').textContent(),/PERINGKAT 01.*180/);
+ await map.getByRole('button',{name:'Besarkan peta',exact:true}).click();
+ assert.equal(await map.getByRole('status',{name:'Tahap zum'}).textContent(),'150%');
+ await map.getByRole('button',{name:'Set semula',exact:true}).click();
+ assert.match(await map.locator('.estate-info').textContent(),/489/);
+ await map.screenshot({path:'.playwright/estate-map.png'});
+ await map.getByRole('button',{name:'Lihat pelan asal'}).click();
+ assert.match(await page.locator('.viewer-header h2').textContent(),/Profil rancangan/);
+ await page.keyboard.press('Escape');
  await page.getByRole('button',{name:'Lot FELDA',exact:true}).click();
  await page.locator('.select-label select').selectOption('2025');
  assert.match(await page.locator('.chart-heading h3').textContent(),/lot FELDA/);
@@ -61,6 +79,9 @@ try {
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,`Page overflow at ${width}px`);
   if(width===390) {
    await page.screenshot({path:'.playwright/mobile.png'});
+   await map.locator('.estate-legend button').nth(3).click();
+   assert.equal(await map.locator('.estate-legend button').nth(3).getAttribute('aria-pressed'),'true');
+   await map.screenshot({path:'.playwright/estate-map-mobile.png'});
    await page.getByRole('button',{name:'Buka menu',exact:true}).click();
    await page.locator('.main-nav').getByRole('link',{name:'Komuniti',exact:true}).click();
    assert.equal(await page.getByRole('button',{name:'Buka menu',exact:true}).isVisible(),true);
