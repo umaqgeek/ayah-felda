@@ -1,0 +1,77 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import { mkdirSync } from 'node:fs';
+const browser = await chromium.launch({headless:true, ...(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH}: {})});
+const base = process.env.TEST_URL || 'http://localhost:5173';
+mkdirSync('.playwright',{recursive:true});
+const errors=[];
+try {
+ const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
+ await page.goto(base,{waitUntil:'networkidle'});
+ assert.equal(await page.title(),'PROFILE FELDA SUNGAI RETANG, JERANTUT, PAHANG, MALAYSIA');
+ assert.equal(await page.locator('h1').count(),1);
+ await page.screenshot({path:'.playwright/desktop.png',fullPage:false});
+ await page.locator('#profil').screenshot({path:'.playwright/profile.png'});
+ await page.getByRole('button',{name:'Lot FELDA',exact:true}).click();
+ await page.locator('.select-label select').selectOption('2025');
+ assert.match(await page.locator('.chart-heading h3').textContent(),/lot FELDA/);
+ await page.locator('.chart-data summary').click();
+ assert.match(await page.locator('.chart-data table').textContent(),/106.61%/);
+ await page.getByRole('button',{name:'Mandiri',exact:true}).click();
+ await page.locator('.select-label select').selectOption('2024');
+ assert.match(await page.locator('.chart-data table').textContent(),/74.83%/);
+ await page.locator('.staff-details').first().locator('summary').click();
+ assert.equal(await page.locator('.staff-details').first().locator('tbody tr').count(),10);
+ const search=page.getByRole('searchbox',{name:'Cari dalam profil'});
+ await search.fill('robotik');
+ assert.equal(await page.locator('.document-card').count(),1);
+ await page.locator('.document-card').click();
+ assert.equal(await page.locator('dialog').isVisible(),true);
+ await page.getByRole('button',{name:'Baca teks',exact:true}).click();
+ assert.match(await page.locator('.extracted-text').textContent(),/ROBOTIK/);
+ await page.getByRole('button',{name:'Seterusnya',exact:true}).click();
+ assert.match(await page.locator('.viewer-header h2').textContent(),/Ikon generasi/);
+ await page.keyboard.press('ArrowRight');
+ assert.match(await page.locator('.viewer-header h2').textContent(),/Data generasi/);
+ await page.keyboard.press('Escape');
+ assert.equal(await page.locator('dialog').count(),0);
+ await search.fill('no-such-term-98341');
+ assert.equal(await page.locator('.empty-state').count(),1);
+ await page.getByRole('button',{name:'Tetapkan semula carian'}).click();
+ const select=page.locator('.archive-select select');
+ await select.selectOption('kerohanian');
+ assert.match(await page.locator('.result-count').textContent(),/10 halaman/);
+ await select.selectOption('all');
+ while(await page.locator('.load-more button').count())await page.locator('.load-more button').click();
+ assert.equal(await page.locator('.document-card').count(),76);
+ await page.locator('.document-card').last().click();
+ assert.equal(await page.getByRole('button',{name:'Seterusnya',exact:true}).isDisabled(),true);
+ await page.locator('.viewer-tools select').selectOption('1');
+ assert.equal(await page.getByRole('button',{name:'Sebelumnya',exact:true}).isDisabled(),true);
+ await page.getByRole('button',{name:'Besarkan',exact:true}).click();
+ assert.equal(await page.locator('.viewer-image.zoomed').count(),1);
+ await page.screenshot({path:'.playwright/viewer.png'});
+ await page.keyboard.press('Escape');
+ for (const width of [375,390,768,1024,1440]) {
+  await page.setViewportSize({width,height:900});
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await page.waitForTimeout(100);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,`Page overflow at ${width}px`);
+  if(width===390) {
+   await page.screenshot({path:'.playwright/mobile.png'});
+   await page.getByRole('button',{name:'Buka menu',exact:true}).click();
+   await page.locator('.main-nav').getByRole('link',{name:'Komuniti',exact:true}).click();
+   assert.equal(await page.getByRole('button',{name:'Buka menu',exact:true}).isVisible(),true);
+   await page.locator('.document-card').first().click();
+   assert.equal(await page.locator('dialog').isVisible(),true);
+   await page.screenshot({path:'.playwright/mobile-viewer.png'});
+   await page.keyboard.press('Escape');
+  }
+ }
+ const broken=await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.src));
+ assert.deepEqual(broken,[]);
+ assert.deepEqual(errors,[]);
+ console.log('PASS: desktop/mobile layouts, chart categories/years, staff tables, search, filters, all 76 pages, document viewer, keyboard navigation, zoom, image loading and browser errors');
+} finally { await browser.close(); }
